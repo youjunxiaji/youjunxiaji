@@ -11,7 +11,7 @@
         <td width="56%" valign="top">
             <h3>About Me</h3>
             <ul>
-                <li>深耕 Python 后端与 Web 全栈架构，偏爱简洁、可维护的工程代码。</li>
+                <li>深耕 Python 后端与 Web 全栈，偏爱简洁、可维护的工程代码。</li>
                 <li>近期主要在打磨 <strong>MCP 服务</strong>、<strong>AI Agent Skills</strong> 与自动化效率 CLI。</li>
                 <li>持续迭代实用的开源小工具，欢迎技术交流与 Idea 探讨。</li>
             </ul>
@@ -32,9 +32,9 @@
 
 <p align="left">
     <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=py,django,fastapi,vue,ts,postgres,docker,linux,git,githubactions&theme=dark" />
-        <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=py,django,fastapi,vue,ts,postgres,docker,linux,git,githubactions&theme=light" />
-        <img alt="Tech Stack" src="https://skillicons.dev/icons?i=py,django,fastapi,vue,ts,postgres,docker,linux,git,githubactions&theme=dark" />
+        <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=py%2Cdjango%2Cfastapi%2Cvue%2Cts%2Cpostgres%2Cdocker%2Clinux%2Cgit%2Cgithubactions&theme=dark" />
+        <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=py%2Cdjango%2Cfastapi%2Cvue%2Cts%2Cpostgres%2Cdocker%2Clinux%2Cgit%2Cgithubactions&theme=light" />
+        <img alt="Tech Stack" src="https://skillicons.dev/icons?i=py%2Cdjango%2Cfastapi%2Cvue%2Cts%2Cpostgres%2Cdocker%2Clinux%2Cgit%2Cgithubactions&theme=dark" />
     </picture>
 </p>
 
