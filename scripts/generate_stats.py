@@ -1,4 +1,4 @@
-"""Generate dark and light GitHub profile stats and 12-month activity SVGs."""
+"""Generate dark and light GitHub profile stats, activity, and featured project SVGs."""
 
 import argparse
 import json
@@ -8,7 +8,7 @@ import urllib.request
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 from xml.sax.saxutils import escape
 
 GITHUB_GRAPHQL_URL = "https://api.github.com/graphql"
@@ -21,6 +21,11 @@ SANS_FONT = (
     "'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif"
 )
 MONO_FONT = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+STAR_ICON_PATH = (
+    "M6 .6l1.76 3.57 3.94.57-2.85 2.78.67 3.92L6 9.59l-3.52 1.85.67-3.92L.3 4.74l3.94-.57L6 .6z"
+)
+
+AccentRole = Literal["accent", "success"]
 
 GRAPHQL_QUERY = """
 query($login: String!) {
@@ -42,8 +47,18 @@ query($login: String!) {
     repositories(first: 100, ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false) {
       totalCount
       nodes {
+        name
+        description
+        url
         stargazerCount
         forkCount
+        primaryLanguage {
+          name
+          color
+        }
+        latestRelease {
+          tagName
+        }
         languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
           edges {
             size
@@ -86,8 +101,57 @@ class MonthlyContribution:
 
 
 @dataclass(frozen=True)
+class FeaturedProjectSpec:
+    """Static curation metadata for a featured repository card."""
+
+    repo_name: str
+    accent_role: AccentRole
+    summary_lines: tuple[str, str]
+    tags: tuple[str, ...]
+    fallback_language: str = "Python"
+    fallback_language_color: str = "#3572A5"
+
+
+@dataclass(frozen=True)
+class FeaturedProjectCard:
+    """Resolved repository metadata ready for rendering a featured project SVG card."""
+
+    repo_name: str
+    accent_role: AccentRole
+    summary_lines: tuple[str, str]
+    tags: tuple[str, ...]
+    language_name: str
+    language_color: str
+    stars: int
+    forks: int
+    latest_release: str | None
+
+
+FEATURED_PROJECT_SPECS: tuple[FeaturedProjectSpec, ...] = (
+    FeaturedProjectSpec(
+        repo_name="gl-mcp-feedback",
+        accent_role="accent",
+        summary_lines=(
+            "交互式反馈 MCP 服务器，支持微信式对话流与图片粘贴",
+            "支持多对话消息排队，适用于 Cursor / Cline / Windsurf",
+        ),
+        tags=("MCP Server", "Web UI", "AI Workflow"),
+    ),
+    FeaturedProjectSpec(
+        repo_name="gl-py2pyd",
+        accent_role="success",
+        summary_lines=(
+            "基于 Cython 将 Python 源码批量编译为 .pyd / .so 模块",
+            "交互式终端向导与跨平台构建，兼顾代码保护与分发",
+        ),
+        tags=("Cython", "CLI Tool", "Packaging"),
+    ),
+)
+
+
+@dataclass(frozen=True)
 class ProfileStats:
-    """Aggregated GitHub profile statistics and monthly activity series."""
+    """Aggregated GitHub profile statistics, monthly activity, and featured projects."""
 
     username: str
     total_stars: int
@@ -100,6 +164,7 @@ class ProfileStats:
     monthly_activity: tuple[MonthlyContribution, ...]
     current_streak: int
     longest_streak: int
+    featured_projects: tuple[FeaturedProjectCard, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -117,6 +182,12 @@ class ThemePalette:
     accent: str
     success: str
     bar_track: str
+    accent_tint_bg: str
+    accent_tint_border: str
+    accent_tint_text: str
+    success_tint_bg: str
+    success_tint_border: str
+    success_tint_text: str
 
 
 DARK_PALETTE = ThemePalette(
@@ -131,6 +202,12 @@ DARK_PALETTE = ThemePalette(
     accent="#2f81f7",
     success="#3fb950",
     bar_track="#21262d",
+    accent_tint_bg="#13233a",
+    accent_tint_border="#1f4d8f",
+    accent_tint_text="#79c0ff",
+    success_tint_bg="#12281e",
+    success_tint_border="#23663a",
+    success_tint_text="#56d364",
 )
 
 LIGHT_PALETTE = ThemePalette(
@@ -145,6 +222,12 @@ LIGHT_PALETTE = ThemePalette(
     accent="#0969da",
     success="#1a7f37",
     bar_track="#eaeef2",
+    accent_tint_bg="#ddf4ff",
+    accent_tint_border="#54aeff",
+    accent_tint_text="#0969da",
+    success_tint_bg="#dafbe1",
+    success_tint_border="#4ac26b",
+    success_tint_text="#1a7f37",
 )
 
 
@@ -180,8 +263,8 @@ def compute_rank(
 def compute_streaks(days: list[DailyContribution]) -> tuple[int, int]:
     """Calculate current and longest consecutive contribution streaks.
 
-    If the latest day (today) has zero contributions, the current streak falls back
-    to the preceding day so an unfinished day does not break an active streak.
+    If the latest day (today) has zero contributions, the current streak falls back to the preceding
+    day so an unfinished day does not break an active streak.
 
     Args:
         days: Chronologically ordered daily contribution entries.
@@ -214,6 +297,58 @@ def compute_streaks(days: list[DailyContribution]) -> tuple[int, int]:
             break
 
     return current, longest
+
+
+def _resolve_featured_projects(
+    repo_nodes: list[Any],
+    specs: tuple[FeaturedProjectSpec, ...] = FEATURED_PROJECT_SPECS,
+) -> tuple[FeaturedProjectCard, ...]:
+    """Merge curated project definitions with live GitHub repository metrics.
+
+    Args:
+        repo_nodes: Raw GraphQL repository node dictionaries.
+        specs: Ordered curated featured project definitions.
+
+    Returns:
+        Ordered tuple of `FeaturedProjectCard` objects.
+    """
+    repo_by_name: dict[str, dict[str, Any]] = {}
+    for repo in repo_nodes:
+        if isinstance(repo, dict):
+            name = str(repo.get("name", "")).strip()
+            if name:
+                repo_by_name[name] = repo
+
+    cards: list[FeaturedProjectCard] = []
+    for spec in specs:
+        repo = repo_by_name.get(spec.repo_name, {})
+        primary_lang = repo.get("primaryLanguage")
+        if isinstance(primary_lang, dict) and primary_lang.get("name"):
+            lang_name = str(primary_lang["name"]).strip()
+            lang_color = str(primary_lang.get("color") or DEFAULT_LANG_COLOR)
+        else:
+            lang_name = spec.fallback_language
+            lang_color = spec.fallback_language_color
+
+        latest_release_obj = repo.get("latestRelease")
+        latest_release: str | None = None
+        if isinstance(latest_release_obj, dict) and latest_release_obj.get("tagName"):
+            latest_release = str(latest_release_obj["tagName"]).strip()
+
+        cards.append(
+            FeaturedProjectCard(
+                repo_name=spec.repo_name,
+                accent_role=spec.accent_role,
+                summary_lines=spec.summary_lines,
+                tags=spec.tags,
+                language_name=lang_name,
+                language_color=lang_color,
+                stars=int(repo.get("stargazerCount", 0)),
+                forks=int(repo.get("forkCount", 0)),
+                latest_release=latest_release,
+            )
+        )
+    return tuple(cards)
 
 
 def parse_profile_stats(username: str, payload: dict[str, Any]) -> ProfileStats:
@@ -314,6 +449,7 @@ def parse_profile_stats(username: str, payload: dict[str, Any]) -> ProfileStats:
         public_repos=public_repos,
         total_forks=total_forks,
     )
+    featured_projects = _resolve_featured_projects(nodes)
 
     return ProfileStats(
         username=username,
@@ -327,6 +463,7 @@ def parse_profile_stats(username: str, payload: dict[str, Any]) -> ProfileStats:
         monthly_activity=monthly_activity,
         current_streak=current_streak,
         longest_streak=longest_streak,
+        featured_projects=featured_projects,
     )
 
 
@@ -423,6 +560,124 @@ def _build_smooth_path(points: list[tuple[float, float]], y_bottom: float) -> st
         c2y = min(y_bottom, y1 - tangents[idx + 1] * dx)
         commands.append(f"C {x0 + dx:.1f} {c1y:.1f}, {x1 - dx:.1f} {c2y:.1f}, {x1:.1f} {y1:.1f}")
     return " ".join(commands)
+
+
+def _estimate_pill_width(label: str, char_width: float = 7.4, padding: float = 20.0) -> float:
+    """Estimate a compact rounded pill width for ASCII tag or release labels."""
+    return max(52.0, round(len(label) * char_width + padding, 1))
+
+
+def render_project_card_svg(project: FeaturedProjectCard, palette: ThemePalette) -> str:
+    """Render a standalone clickable-ready Bento SVG card for a featured project.
+
+    Args:
+        project: Resolved featured project metadata and live metrics.
+        palette: Dark or light color tokens.
+
+    Returns:
+        Complete XML SVG document string (`441x188`).
+    """
+    is_success = project.accent_role == "success"
+    stripe_color = palette.success if is_success else palette.accent
+    tag_bg = palette.success_tint_bg if is_success else palette.accent_tint_bg
+    tag_border = palette.success_tint_border if is_success else palette.accent_tint_border
+    tag_text = palette.success_tint_text if is_success else palette.accent_tint_text
+
+    safe_name = escape(project.repo_name)
+    safe_line_1 = escape(project.summary_lines[0])
+    safe_line_2 = escape(project.summary_lines[1])
+    safe_lang = escape(project.language_name)
+    safe_lang_color = escape(project.language_color)
+
+    badge_svg = ""
+    if project.latest_release:
+        safe_release = escape(project.latest_release)
+        badge_w = _estimate_pill_width(project.latest_release, char_width=6.8, padding=18.0)
+        badge_x = 421.0 - badge_w
+        badge_svg = (
+            f'<rect x="{badge_x:.1f}" y="19" width="{badge_w:.1f}" height="22" rx="6" '
+            f'fill="{palette.surface_bg}" stroke="{palette.border}"/>\n'
+            f'    <text x="{badge_x + badge_w / 2:.1f}" y="34" text-anchor="middle" '
+            f'class="mono" fill="{stripe_color}" font-size="11" '
+            f'font-weight="600">{safe_release}</text>'
+        )
+
+    tag_parts: list[str] = []
+    cursor_x = 20.0
+    for idx, tag in enumerate(project.tags):
+        pill_w = _estimate_pill_width(tag, char_width=7.1, padding=18.0)
+        fill_bg = tag_bg if idx == 0 else palette.surface_bg
+        stroke_c = tag_border if idx == 0 else palette.border
+        fill_text = tag_text if idx == 0 else palette.muted
+        tag_parts.append(
+            f'<rect x="{cursor_x:.1f}" y="108" width="{pill_w:.1f}" height="24" rx="6" '
+            f'fill="{fill_bg}" stroke="{stroke_c}"/>\n'
+            f'        <text x="{cursor_x + pill_w / 2:.1f}" y="124" text-anchor="middle" '
+            f'class="sans" fill="{fill_text}" font-size="11.5" '
+            f'font-weight="500">{escape(tag)}</text>'
+        )
+        cursor_x += pill_w + 8.0
+    tags_svg = "\n        ".join(tag_parts)
+
+    fork_text = str(project.forks)
+    star_text = str(project.stars)
+    fork_text_x = 421.0
+    fork_icon_x = fork_text_x - max(len(fork_text), 1) * 7.5 - 16.0
+    star_text_x = fork_icon_x - 16.0
+    star_icon_x = star_text_x - max(len(star_text), 1) * 7.5 - 17.0
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 441 188" width="441" height="188"
+    role="img" aria-label="{safe_name} featured project card">
+    <style>
+        .sans {{ font-family: {SANS_FONT}; }}
+        .mono {{ font-family: {MONO_FONT}; }}
+    </style>
+
+    <rect x="0.5" y="0.5" width="440" height="187" rx="10"
+        fill="{palette.card_bg}" stroke="{palette.border}"/>
+
+    <!-- Header -->
+    <rect x="20" y="23" width="3" height="14" rx="1.5" fill="{stripe_color}"/>
+    <text x="32" y="35" class="sans" fill="{palette.title}"
+        font-size="16" font-weight="700" letter-spacing="-0.2">{safe_name}</text>
+    {badge_svg}
+
+    <!-- Summary -->
+    <g class="sans" font-size="13" fill="{palette.muted}">
+        <text x="20" y="67">{safe_line_1}</text>
+        <text x="20" y="88">{safe_line_2}</text>
+    </g>
+
+    <!-- Tags -->
+    <g>
+        {tags_svg}
+    </g>
+
+    <!-- Footer -->
+    <line x1="20" y1="147" x2="421" y2="147" stroke="{palette.grid_line}" stroke-width="1"/>
+    <circle cx="25" cy="167" r="4.5" fill="{safe_lang_color}"/>
+    <text x="36" y="171" class="sans" fill="{palette.text}"
+        font-size="12.5" font-weight="500">{safe_lang}</text>
+
+    <!-- Star & Fork Metrics -->
+    <g transform="translate({star_icon_x:.1f}, 160)" fill="{palette.muted}">
+        <path d="{STAR_ICON_PATH}"/>
+    </g>
+    <text x="{star_text_x:.1f}" y="171" text-anchor="end" class="mono"
+        fill="{palette.text}" font-size="12" font-weight="600">{star_text}</text>
+
+    <g transform="translate({fork_icon_x:.1f}, 160)" fill="none" stroke="{palette.muted}"
+        stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="3" cy="2.6" r="1.6"/>
+        <circle cx="9.4" cy="2.6" r="1.6"/>
+        <circle cx="6.2" cy="10.4" r="1.6"/>
+        <path d="M3 4.2v1.3c0 1.2 1 2 2.2 2h2c1.2 0 2.2-.8 2.2-2V4.2M6.2 7.5v1.3"/>
+    </g>
+    <text x="{fork_text_x:.1f}" y="171" text-anchor="end" class="mono"
+        fill="{palette.text}" font-size="12" font-weight="600">{fork_text}</text>
+</svg>
+"""
 
 
 def render_stats_svg(stats: ProfileStats, palette: ThemePalette) -> str:
@@ -706,17 +961,19 @@ def render_activity_svg(stats: ProfileStats, palette: ThemePalette) -> str:
 """
 
 
-def write_svg_outputs(stats: ProfileStats, output_dir: Path) -> tuple[Path, Path, Path, Path]:
-    """Write dark and light stats and activity SVGs to `output_dir`.
+def write_svg_outputs(stats: ProfileStats, output_dir: Path) -> list[Path]:
+    """Write dark and light stats, activity, and featured project SVGs to `output_dir`.
 
     Args:
-        stats: Aggregated profile statistics.
+        stats: Aggregated profile statistics and featured projects.
         output_dir: Destination directory for generated SVG files.
 
     Returns:
-        Paths to `(stats-dark.svg, stats-light.svg, activity-dark.svg, activity-light.svg)`.
+        Ordered list of written SVG file paths.
     """
     output_dir.mkdir(parents=True, exist_ok=True)
+    written: list[Path] = []
+
     stats_dark = output_dir / "stats-dark.svg"
     stats_light = output_dir / "stats-light.svg"
     activity_dark = output_dir / "activity-dark.svg"
@@ -726,13 +983,22 @@ def write_svg_outputs(stats: ProfileStats, output_dir: Path) -> tuple[Path, Path
     stats_light.write_text(render_stats_svg(stats, LIGHT_PALETTE), encoding="utf-8")
     activity_dark.write_text(render_activity_svg(stats, DARK_PALETTE), encoding="utf-8")
     activity_light.write_text(render_activity_svg(stats, LIGHT_PALETTE), encoding="utf-8")
-    return stats_dark, stats_light, activity_dark, activity_light
+    written.extend([stats_dark, stats_light, activity_dark, activity_light])
+
+    for project in stats.featured_projects:
+        project_dark = output_dir / f"project-{project.repo_name}-dark.svg"
+        project_light = output_dir / f"project-{project.repo_name}-light.svg"
+        project_dark.write_text(render_project_card_svg(project, DARK_PALETTE), encoding="utf-8")
+        project_light.write_text(render_project_card_svg(project, LIGHT_PALETTE), encoding="utf-8")
+        written.extend([project_dark, project_light])
+
+    return written
 
 
 def main() -> int:
-    """CLI entry point for generating GitHub profile stats and activity SVGs."""
+    """CLI entry point for generating GitHub profile stats, activity, and project SVGs."""
     parser = argparse.ArgumentParser(
-        description="Generate dark and light GitHub profile metrics and activity SVGs."
+        description="Generate dark and light GitHub profile metrics, activity, and project SVGs."
     )
     parser.add_argument(
         "--username",

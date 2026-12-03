@@ -26,7 +26,7 @@ jobs:
               with:
                   python-version: "3.12"
 
-            - name: Generate GitHub stats and activity SVGs
+            - name: Generate GitHub stats, activity, and project SVGs
               run: python scripts/generate_stats.py --username "${{ github.repository_owner }}" --output-dir dist
               env:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
