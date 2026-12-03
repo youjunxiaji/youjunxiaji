@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" width="900" height="220" role="img" aria-label="About Me and Current Focus">
+    <style>
+        .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; }
+        .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+
+    <!-- Left Card: About Me -->
+    <rect x="0.5" y="0.5" width="482" height="219" rx="10" fill="#161b22" stroke="#30363d"/>
+
+    <rect x="24" y="25" width="3" height="12" rx="1.5" fill="#2f81f7"/>
+    <text x="35" y="35" class="mono" fill="#8b949e" font-size="11" font-weight="600" letter-spacing="1.1">01 / ABOUT ME</text>
+
+    <text x="24" y="72" class="sans" fill="#e6edf3" font-size="18.5" font-weight="700" letter-spacing="-0.2">写干净的代码，造趁手的工具。</text>
+    <line x1="24" y1="90" x2="458" y2="90" stroke="#21262d" stroke-width="1"/>
+
+    <g class="sans" font-size="13.5">
+        <circle cx="30" cy="118" r="3.5" fill="#2f81f7"/>
+        <text x="44" y="122" fill="#8b949e">深耕 <tspan fill="#e6edf3" font-weight="600">Python 后端</tspan> 与 <tspan fill="#e6edf3" font-weight="600">Web 全栈</tspan>，偏爱清晰可维护的架构。</text>
+
+        <circle cx="30" cy="152" r="3.5" fill="#3fb950"/>
+        <text x="44" y="156" fill="#8b949e">近期专注 <tspan fill="#58a6ff" font-weight="600">MCP 服务</tspan>、<tspan fill="#58a6ff" font-weight="600">AI Agent Skills</tspan> 与自动化 CLI。</text>
+
+        <circle cx="30" cy="186" r="3.5" fill="#a371f7"/>
+        <text x="44" y="190" fill="#8b949e">持续打磨实用开源小工具，欢迎技术交流与协作。</text>
+    </g>
+
+    <!-- Right Card: Current Focus -->
+    <rect x="499.5" y="0.5" width="400" height="219" rx="10" fill="#161b22" stroke="#30363d"/>
+
+    <rect x="524" y="25" width="3" height="12" rx="1.5" fill="#3fb950"/>
+    <text x="535" y="35" class="mono" fill="#8b949e" font-size="11" font-weight="600" letter-spacing="1.1">02 / CURRENT FOCUS</text>
+
+    <text x="524" y="64" class="mono" fill="#6e7681" font-size="10.5" font-weight="600" letter-spacing="0.9">AI &amp; WORKFLOW</text>
+    <g class="sans" font-size="12" font-weight="500">
+        <rect x="524" y="74" width="104" height="28" rx="6" fill="#13233a" stroke="#1f4d8f"/>
+        <text x="576" y="92" text-anchor="middle" fill="#79c0ff">MCP Protocol</text>
+
+        <rect x="636" y="74" width="114" height="28" rx="6" fill="#231938" stroke="#553c9a"/>
+        <text x="693" y="92" text-anchor="middle" fill="#d2a8ff">AI Agent Skills</text>
+
+        <rect x="758" y="74" width="76" height="28" rx="6" fill="#12281e" stroke="#23663a"/>
+        <text x="796" y="92" text-anchor="middle" fill="#56d364">Dev CLI</text>
+    </g>
+
+    <text x="524" y="126" class="mono" fill="#6e7681" font-size="10.5" font-weight="600" letter-spacing="0.9">ENGINEERING STACK</text>
+    <g class="sans" font-size="12" font-weight="500">
+        <rect x="524" y="136" width="94" height="28" rx="6" fill="#0d1117" stroke="#30363d"/>
+        <text x="571" y="154" text-anchor="middle" fill="#e6edf3">Python 3.12</text>
+
+        <rect x="626" y="136" width="128" height="28" rx="6" fill="#0d1117" stroke="#30363d"/>
+        <text x="690" y="154" text-anchor="middle" fill="#e6edf3">Django / FastAPI</text>
+
+        <rect x="762" y="136" width="64" height="28" rx="6" fill="#12281e" stroke="#23663a"/>
+        <text x="794" y="154" text-anchor="middle" fill="#56d364">Vue 3</text>
+
+        <rect x="524" y="172" width="90" height="28" rx="6" fill="#13233a" stroke="#1f4d8f"/>
+        <text x="569" y="190" text-anchor="middle" fill="#79c0ff">TypeScript</text>
+
+        <rect x="622" y="172" width="138" height="28" rx="6" fill="#0d1117" stroke="#30363d"/>
+        <text x="691" y="190" text-anchor="middle" fill="#e6edf3">Cython / Packaging</text>
+
+        <rect x="768" y="172" width="106" height="28" rx="6" fill="#0d1117" stroke="#30363d"/>
+        <text x="821" y="190" text-anchor="middle" fill="#8b949e">GitHub Actions</text>
+    </g>
+</svg>

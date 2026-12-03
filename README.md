@@ -6,27 +6,13 @@
     </picture>
 </p>
 
-<table width="100%">
-    <tr>
-        <td width="56%" valign="top">
-            <h3>About Me</h3>
-            <ul>
-                <li>深耕 Python 后端与 Web 全栈，偏爱简洁、可维护的工程代码。</li>
-                <li>近期主要在打磨 <strong>MCP 服务</strong>、<strong>AI Agent Skills</strong> 与自动化效率 CLI。</li>
-                <li>持续迭代实用的开源小工具，欢迎技术交流与 Idea 探讨。</li>
-            </ul>
-        </td>
-        <td width="44%" valign="top">
-            <h3>Current Focus</h3>
-            <ul>
-                <li><strong>AI Tooling</strong> · MCP Servers &amp; Coding Workflows</li>
-                <li><strong>Backend</strong> · Python 3.12 / Django / FastAPI</li>
-                <li><strong>Frontend</strong> · Vue 3 / TypeScript</li>
-                <li><strong>Engineering</strong> · CLI Packaging &amp; Automation</li>
-            </ul>
-        </td>
-    </tr>
-</table>
+<p align="center">
+    <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="./assets/about-dark.svg" />
+        <source media="(prefers-color-scheme: light)" srcset="./assets/about-light.svg" />
+        <img alt="About Me and Current Focus" src="./assets/about-dark.svg" width="100%" />
+    </picture>
+</p>
 
 ### Tech Stack
 
@@ -59,12 +45,12 @@
 | [simple_load](https://github.com/youjunxiaji/simple_load) | `Python` | 风电齿轮箱时序载荷简化计算工具，将海量时序数据缩减为等效载荷工况 |
 | [lucky-draw](https://github.com/youjunxiaji/lucky-draw) | `Vue` | 基于 Vue 3 与 Vite 构建的轻量级抽奖前端应用 |
 
-### Contribution Graph
+### Activity & Streak
 
 <p align="center">
     <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/youjunxiaji/youjunxiaji/output/github-contribution-grid-snake-dark.svg" />
-        <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/youjunxiaji/youjunxiaji/output/github-contribution-grid-snake.svg" />
-        <img alt="GitHub contribution grid snake animation" src="https://raw.githubusercontent.com/youjunxiaji/youjunxiaji/output/github-contribution-grid-snake-dark.svg" width="100%" />
+        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/youjunxiaji/youjunxiaji/output/activity-dark.svg" />
+        <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/youjunxiaji/youjunxiaji/output/activity-light.svg" />
+        <img alt="youjunxiaji Last 12 Months Activity and Streak" src="https://raw.githubusercontent.com/youjunxiaji/youjunxiaji/output/activity-dark.svg" width="100%" />
     </picture>
 </p>
