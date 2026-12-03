@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 200" width="900" height="200" role="img" aria-label="Hi, I'm 鼬君夏纪 — Python &amp; 全栈开发者">
+    <defs>
+        <linearGradient id="bgDark" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#161b22"/>
+            <stop offset="100%" stop-color="#0d1117"/>
+        </linearGradient>
+        <radialGradient id="glowBlue" cx="88%" cy="18%" r="48%">
+            <stop offset="0%" stop-color="#2f81f7" stop-opacity="0.26"/>
+            <stop offset="100%" stop-color="#2f81f7" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="glowGreen" cx="12%" cy="88%" r="42%">
+            <stop offset="0%" stop-color="#3fb950" stop-opacity="0.18"/>
+            <stop offset="100%" stop-color="#3fb950" stop-opacity="0"/>
+        </radialGradient>
+        <pattern id="gridDark" width="28" height="28" patternUnits="userSpaceOnUse">
+            <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#8b949e" stroke-opacity="0.09" stroke-width="1"/>
+        </pattern>
+        <clipPath id="cardClip">
+            <rect x="0.5" y="0.5" width="899" height="199" rx="12"/>
+        </clipPath>
+    </defs>
+
+    <g clip-path="url(#cardClip)">
+        <rect width="900" height="200" fill="url(#bgDark)"/>
+        <rect width="900" height="200" fill="url(#glowBlue)"/>
+        <rect width="900" height="200" fill="url(#glowGreen)"/>
+        <rect width="900" height="200" fill="url(#gridDark)"/>
+    </g>
+
+    <rect x="0.5" y="0.5" width="899" height="199" rx="12" fill="none" stroke="#30363d" stroke-width="1"/>
+
+    <g transform="translate(36, 42)">
+        <circle cx="5" cy="0" r="4" fill="#3fb950">
+            <animate attributeName="opacity" values="1;0.45;1" dur="2.4s" repeatCount="indefinite"/>
+        </circle>
+        <text x="17" y="4" fill="#3fb950" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" letter-spacing="0.8">
+            AVAILABLE FOR OPEN-SOURCE COLLABORATION
+        </text>
+    </g>
+
+    <g transform="translate(596, 28)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="500">
+        <rect x="0" y="0" width="84" height="28" rx="6" fill="#0d1117" stroke="#30363d"/>
+        <text x="42" y="18" text-anchor="middle" fill="#e6edf3">Singapore</text>
+
+        <rect x="92" y="0" width="116" height="28" rx="6" fill="#0d1117" stroke="#30363d"/>
+        <text x="150" y="18" text-anchor="middle" fill="#e6edf3">Python · Vue · TS</text>
+
+        <rect x="216" y="0" width="52" height="28" rx="6" fill="#0d1117" stroke="#30363d"/>
+        <text x="242" y="18" text-anchor="middle" fill="#58a6ff">MCP</text>
+    </g>
+
+    <text x="36" y="110" fill="#e6edf3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="34" font-weight="700" letter-spacing="-0.4">
+        Hi, I'm 鼬君夏纪
+    </text>
+
+    <text x="36" y="152" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="400">
+        Python &amp; 全栈开发者，专注构建实用的 AI 工程工具、MCP 服务与高效开发工作流&#160;<tspan fill="#2f81f7" font-weight="700">▍<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.49;0.5;1" dur="1.1s" repeatCount="indefinite"/></tspan>
+    </text>
+</svg>
