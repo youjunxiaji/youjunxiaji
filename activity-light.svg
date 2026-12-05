@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 900 242" width="900" height="242"
+    role="img" aria-label="youjunxiaji last 12 months contribution activity graph">
+    <defs>
+        <linearGradient id="activityFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0969da" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#0969da" stop-opacity="0.01"/>
+        </linearGradient>
+    </defs>
+    <style>
+        .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; }
+        .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+
+    <rect x="0.5" y="0.5" width="899" height="241" rx="10"
+        fill="#f6f8fa" stroke="#d0d7de"/>
+
+    <text x="24" y="34" class="sans" fill="#0969da"
+        font-size="14.5" font-weight="600">Contribution Activity</text>
+    <text x="184" y="34" class="mono" fill="#59636e"
+        font-size="11.5">Last 12 Months</text>
+
+    <!-- KPI Pills -->
+    <g class="mono" font-size="11">
+        <rect x="518" y="16" width="116" height="28" rx="6"
+            fill="#ffffff" stroke="#d0d7de"/>
+        <text x="530" y="34" fill="#59636e">YEAR</text>
+        <text x="622" y="34" text-anchor="end" fill="#1f2328"
+            font-weight="700">95</text>
+
+        <rect x="642" y="16" width="116" height="28" rx="6"
+            fill="#ffffff" stroke="#d0d7de"/>
+        <text x="654" y="34" fill="#59636e">STREAK</text>
+        <text x="746" y="34" text-anchor="end" fill="#1f2328"
+            font-weight="700">0d</text>
+
+        <rect x="766" y="16" width="110" height="28" rx="6"
+            fill="#ffffff" stroke="#d0d7de"/>
+        <text x="778" y="34" fill="#59636e">BEST</text>
+        <text x="864" y="34" text-anchor="end" fill="#1f2328"
+            font-weight="700">5d</text>
+    </g>
+
+    <!-- Grid Lines & Y Axis -->
+    <g class="mono" font-size="11" fill="#59636e">
+        <line x1="54" y1="74" x2="874"
+            y2="74" stroke="#d8dee4" stroke-dasharray="4 4"/>
+        <text x="44" y="78" text-anchor="end">40</text>
+
+        <line x1="54" y1="131" x2="874"
+            y2="131" stroke="#d8dee4" stroke-dasharray="4 4"/>
+        <text x="44" y="135" text-anchor="end">20</text>
+
+        <line x1="54" y1="188" x2="874"
+            y2="188" stroke="#d0d7de"/>
+        <text x="44" y="192" text-anchor="end">0</text>
+    </g>
+
+    <!-- Smooth Area & Line -->
+    <path d="M 54.0 185.2 C 78.8 180.4, 103.7 180.4, 128.5 170.9 C 153.4 161.4, 178.2 128.2, 203.1 128.2 C 227.9 128.2, 252.8 133.9, 277.6 142.4 C 302.5 151.0, 327.3 179.4, 352.2 179.4 C 377.0 179.4, 401.9 170.9, 426.7 170.9 C 451.6 170.9, 476.4 188.0, 501.3 188.0 C 526.1 188.0, 551.0 188.0, 575.8 188.0 C 600.7 188.0, 625.5 188.0, 650.4 188.0 C 675.2 188.0, 700.1 102.5, 724.9 102.5 C 749.8 102.5, 774.6 173.8, 799.5 173.8 C 824.3 173.8, 849.2 173.8, 874.0 173.8 L 874.0 188.0 L 54.0 188.0 Z" fill="url(#activityFill)"/>
+    <path d="M 54.0 185.2 C 78.8 180.4, 103.7 180.4, 128.5 170.9 C 153.4 161.4, 178.2 128.2, 203.1 128.2 C 227.9 128.2, 252.8 133.9, 277.6 142.4 C 302.5 151.0, 327.3 179.4, 352.2 179.4 C 377.0 179.4, 401.9 170.9, 426.7 170.9 C 451.6 170.9, 476.4 188.0, 501.3 188.0 C 526.1 188.0, 551.0 188.0, 575.8 188.0 C 600.7 188.0, 625.5 188.0, 650.4 188.0 C 675.2 188.0, 700.1 102.5, 724.9 102.5 C 749.8 102.5, 774.6 173.8, 799.5 173.8 C 824.3 173.8, 849.2 173.8, 874.0 173.8" fill="none" stroke="#0969da"
+        stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+
+    <g>
+        <circle cx="54.0" cy="185.2" r="3.2" fill="#0969da" stroke="#f6f8fa" stroke-width="1.8"/>
+        <circle cx="128.5" cy="170.9" r="3.2" fill="#0969da" stroke="#f6f8fa" stroke-width="1.8"/>
+        <circle cx="203.1" cy="128.2" r="3.2" fill="#0969da" stroke="#f6f8fa" stroke-width="1.8"/>
+        <circle cx="277.6" cy="142.4" r="3.2" fill="#0969da" stroke="#f6f8fa" stroke-width="1.8"/>
+        <circle cx="352.2" cy="179.4" r="3.2" fill="#0969da" stroke="#f6f8fa" stroke-width="1.8"/>
+        <circle cx="426.7" cy="170.9" r="3.2" fill="#0969da" stroke="#f6f8fa" stroke-width="1.8"/>
+        <circle cx="501.3" cy="188.0" r="3.2" fill="#0969da" stroke="#f6f8fa" stroke-width="1.8"/>
+        <circle cx="575.8" cy="188.0" r="3.2" fill="#0969da" stroke="#f6f8fa" stroke-width="1.8"/>
+        <circle cx="650.4" cy="188.0" r="3.2" fill="#0969da" stroke="#f6f8fa" stroke-width="1.8"/>
+        <circle cx="724.9" cy="102.5" r="4.8" fill="#1a7f37" stroke="#f6f8fa" stroke-width="1.8"/>
+        <circle cx="799.5" cy="173.8" r="3.2" fill="#0969da" stroke="#f6f8fa" stroke-width="1.8"/>
+        <circle cx="874.0" cy="173.8" r="3.2" fill="#0969da" stroke="#f6f8fa" stroke-width="1.8"/>
+        <rect x="702.9" y="74.5" width="44" height="19" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+        <text x="724.9" y="87.5" text-anchor="middle" class="mono" fill="#1a7f37" font-size="11" font-weight="700">30</text>
+    </g>
+
+    <g>
+        <text x="54.0" y="207" text-anchor="start" class="mono" fill="#59636e" font-size="11">Jan</text>
+        <text x="128.5" y="207" text-anchor="middle" class="mono" fill="#59636e" font-size="11">Feb</text>
+        <text x="203.1" y="207" text-anchor="middle" class="mono" fill="#59636e" font-size="11">Mar</text>
+        <text x="277.6" y="207" text-anchor="middle" class="mono" fill="#59636e" font-size="11">Apr</text>
+        <text x="352.2" y="207" text-anchor="middle" class="mono" fill="#59636e" font-size="11">May</text>
+        <text x="426.7" y="207" text-anchor="middle" class="mono" fill="#59636e" font-size="11">Jun</text>
+        <text x="501.3" y="207" text-anchor="middle" class="mono" fill="#59636e" font-size="11">Jul</text>
+        <text x="575.8" y="207" text-anchor="middle" class="mono" fill="#59636e" font-size="11">Aug</text>
+        <text x="650.4" y="207" text-anchor="middle" class="mono" fill="#59636e" font-size="11">Sep</text>
+        <text x="724.9" y="207" text-anchor="middle" class="mono" fill="#59636e" font-size="11">Oct</text>
+        <text x="799.5" y="207" text-anchor="middle" class="mono" fill="#59636e" font-size="11">Nov</text>
+        <text x="874.0" y="207" text-anchor="end" class="mono" fill="#59636e" font-size="11">Dec</text>
+    </g>
+
+    <text x="24" y="229" class="mono" fill="#59636e"
+        font-size="11">Peak: 30 contributions in Oct 2026</text>
+    <text x="876" y="229" text-anchor="end" class="mono" fill="#59636e"
+        font-size="11">Daily Auto Sync</text>
+</svg>
