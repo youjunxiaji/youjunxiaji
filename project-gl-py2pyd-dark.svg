@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 441 188" width="441" height="188"
+    role="img" aria-label="gl-py2pyd featured project card">
+    <style>
+        .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; }
+        .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+
+    <rect x="0.5" y="0.5" width="440" height="187" rx="10"
+        fill="#161b22" stroke="#30363d"/>
+
+    <!-- Header -->
+    <rect x="20" y="23" width="3" height="14" rx="1.5" fill="#3fb950"/>
+    <text x="32" y="35" class="sans" fill="#2f81f7"
+        font-size="16" font-weight="700" letter-spacing="-0.2">gl-py2pyd</text>
+    <rect x="362.2" y="19" width="58.8" height="22" rx="6" fill="#0d1117" stroke="#30363d"/>
+    <text x="391.6" y="34" text-anchor="middle" class="mono" fill="#3fb950" font-size="11" font-weight="600">v0.3.2</text>
+
+    <!-- Summary -->
+    <g class="sans" font-size="13" fill="#8b949e">
+        <text x="20" y="67">基于 Cython 将 Python 源码批量编译为 .pyd / .so 模块</text>
+        <text x="20" y="88">交互式终端向导与跨平台构建，兼顾代码保护与分发</text>
+    </g>
+
+    <!-- Tags -->
+    <g>
+        <rect x="20.0" y="108" width="60.6" height="24" rx="6" fill="#12281e" stroke="#23663a"/>
+        <text x="50.3" y="124" text-anchor="middle" class="sans" fill="#56d364" font-size="11.5" font-weight="500">Cython</text>
+        <rect x="88.6" y="108" width="74.8" height="24" rx="6" fill="#0d1117" stroke="#30363d"/>
+        <text x="126.0" y="124" text-anchor="middle" class="sans" fill="#8b949e" font-size="11.5" font-weight="500">CLI Tool</text>
+        <rect x="171.4" y="108" width="81.9" height="24" rx="6" fill="#0d1117" stroke="#30363d"/>
+        <text x="212.3" y="124" text-anchor="middle" class="sans" fill="#8b949e" font-size="11.5" font-weight="500">Packaging</text>
+    </g>
+
+    <!-- Footer -->
+    <line x1="20" y1="147" x2="421" y2="147" stroke="#21262d" stroke-width="1"/>
+    <circle cx="25" cy="167" r="4.5" fill="#3572A5"/>
+    <text x="36" y="171" class="sans" fill="#e6edf3"
+        font-size="12.5" font-weight="500">Python</text>
+
+    <!-- Star & Fork Metrics -->
+    <g transform="translate(357.0, 160)" fill="#8b949e">
+        <path d="M6 .6l1.76 3.57 3.94.57-2.85 2.78.67 3.92L6 9.59l-3.52 1.85.67-3.92L.3 4.74l3.94-.57L6 .6z"/>
+    </g>
+    <text x="381.5" y="171" text-anchor="end" class="mono"
+        fill="#e6edf3" font-size="12" font-weight="600">1</text>
+
+    <g transform="translate(397.5, 160)" fill="none" stroke="#8b949e"
+        stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="3" cy="2.6" r="1.6"/>
+        <circle cx="9.4" cy="2.6" r="1.6"/>
+        <circle cx="6.2" cy="10.4" r="1.6"/>
+        <path d="M3 4.2v1.3c0 1.2 1 2 2.2 2h2c1.2 0 2.2-.8 2.2-2V4.2M6.2 7.5v1.3"/>
+    </g>
+    <text x="421.0" y="171" text-anchor="end" class="mono"
+        fill="#e6edf3" font-size="12" font-weight="600">1</text>
+</svg>
